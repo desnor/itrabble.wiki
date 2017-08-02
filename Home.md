@@ -110,4 +110,4 @@ const firstTwo = array::take(2)
 // => iterable sequence { a b }
 ```
 
-[View documentation of methods]()
+[[View documentation of methods|methods]]
