@@ -8,6 +8,7 @@
 Get the first item from the provided source
 ```js
 /*
+** @type GeneratorFunction
 ** @summary Returns an Iterator with a single value, being the first item from the called context.
 ** @returns type Iterator
 */
