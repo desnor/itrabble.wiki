@@ -10,9 +10,9 @@ Get the first item from the provided iterable source
 /*
 @type GeneratorFunction
 
-Example usage of first
-itrabble([1,2,3]).first()
-=> 1
+Example:
+  itrabble([1,2,3]).first()
+  => 1
 */
 function *first() {
   for (const elm of this) {
