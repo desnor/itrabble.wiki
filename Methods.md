@@ -11,6 +11,10 @@ Get the first item from the provided source
 ** @type GeneratorFunction
 ** @summary Returns an Iterator with a single value, being the first item from the called context.
 ** @returns type Iterator
+**
+** Example usage of first
+** itrabble([1,2,3]).first()
+** // => 1
 */
 function *first() {
   for (const elm of this) {
