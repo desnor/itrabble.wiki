@@ -11,6 +11,7 @@
 * [Seq](#seq)
 * [Skip](#skip)
 * [Skip Until](#skip-until)
+* [Skip While](#skip-while)
 
 ## Helpers
 * [Binary Callback](#binary-callback)
@@ -315,7 +316,32 @@ function *skipUntil(predicateFn) {
   }
 }
 ```
+### Skip While
+Skips items while predicateFn returns true, yielding each thereafter. Inverse of [take while](#take-while).
 
+| Parameter | Description   | 
+|-----------|---------------|
+| _Function_ **[predicateFn](#predicate-function)** | function called with each item. |
+
+```js
+/**
+*
+* @type {GeneratorFunction}
+* @param {predicateFn} predicateFn - function to apply each item to.
+*
+* Skip While an item is less than 3
+* itrabble([1,2,3,4,5,4,3,2,1]).skipWhile(item => item < 3)
+* => yields 4, 5, 4, 3, 2, 1
+*/
+function *skipWhile(predicateFn) {
+  let skipping = true
+  for (const item of this) {
+    skipping = skipping && predicateFn(item)
+    if (!skipping) yield item
+  }
+}
+
+```
 ***
 
 ### Binary Callback
