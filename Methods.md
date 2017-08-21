@@ -17,3 +17,30 @@ function *first() {
 }
 
 ```
+
+* [Filter](#filter)
+
+### Filter
+Filters items that return true from the given predicate function.
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Function_ **predicateFn** | function called for each item & (optional) index. |
+
+```js
+/*
+Filter numbers greater than 1
+itrabble([1,2,3]).filter(x => x > 1) yields => 2, 3
+
+Filter numbers greater than 1 and index of less than two
+itrabble([1,2,3]).filter((x, index) => x > 1 && index < 2) yields => 2
+*/
+function *filter(predicateFn){
+  let index = 0
+  for (const item of this) {
+    if (predicateFn(item, index++)) {
+      yield item
+    }
+  }
+}
+```
