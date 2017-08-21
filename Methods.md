@@ -19,6 +19,7 @@
 ## Invocation Methods
 * [To Array](#to-array)
 * [To Map](#to-map)
+* [To Set](#to-set)
 
 ## Helpers
 * [Binary Callback](#binary-callback)
@@ -496,6 +497,31 @@ function toMap(mapFormatFn) {
   return new Map(this)
 }
 ```
+### To Set
+Converts iterable sequence into a Set, invoking any prior transforms.
+```js
+/**
+*
+* @type {Function}
+* @returns {Set} - iterated context invoked and formatted into a Set.
+*
+* An `itrabble` is an iterable over the given values
+* itrabble([1,2,3,4,5,4,3,2,1])
+* => an iterable sequence yielding: { 1, 2, 3, 4, 5, 4, 3, 2, 1 }
+*
+* toSet converts straight into a Set
+* itrabble([1,2,3,4,5,4,3,2,1]).toSet()
+* => Set { 1, 2, 3, 4, 5}
+*
+* toSet invokes transforms before converting into Set
+* itrabble([[1,2],[3,4],[5,4],[3,2],1]).take(2).toSet()
+* => Set { [ 1, 2 ], [ 3, 4 ] }
+*/
+function toSet(){
+  return new Set(this)
+}
+```
+
 ***
 
 ### Binary Callback
