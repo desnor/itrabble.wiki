@@ -147,12 +147,12 @@ function *map(callback) {
 ***
 
 ### Binary Callback
-Function that takes at least one, optionally two parameters
+Function that takes two parameters
 
 | Parameter | Description   | 
 |-----------|---------------|
 | _*_ **firstArg** | First argument. |
-| _*_ **[secondArg]** | optional second argument. |
+| _*_ **secondArg** | second argument. |
 
 
 ```js
