@@ -18,9 +18,11 @@
 
 ## Invocation Methods
 * [To Array](#to-array)
+* [To Map](#to-map)
 
 ## Helpers
 * [Binary Callback](#binary-callback)
+* [Map Format Function](#map-format-function)
 * [Predicate Function](#predicate-function)
 
 ****
@@ -458,7 +460,42 @@ function toArray(){
   return Array.from(this)
 }
 ```
+## To Map
+Converts iterable sequence into a Map, invoking any prior transforms. Optional formatFn can be given to return a specific format for the Map.
 
+| Parameter | Description   | 
+|-----------|---------------|
+| _Function_ **[[mapFormatFn](#map-format-function)]** | Optional function to format map called with itrabble instance. |
+
+```js
+/**
+* @type {Function}
+* @param {mapFormatFn} mapFormatFn - optional function to format shape of
+* @returns {Map} - the iterated context invoked and formatted into a Map.
+*
+* An `itrabble` is an iterable over the given values
+* itrabble([[1,2],[3,4],5])
+* => returns an iterable sequence yielding: { [1, 2], [3, 4], 5 }
+*
+* Calling toMap on a malformed map shape throws error
+* itrabble([[1,2],[3,4],5]).toMap()
+* => TypeError: Iterator value 5 is not an entry object
+*
+* toMap on valid shape when no mapFormatFn given
+* itrabble([[1,2],[3,4],5]).take(2).toMap()
+* => new Map { 1 => 2, 3 => 4 }
+*
+* toMap passes context into a provided formatFn
+* itrabble([[1,2],[3,4],5]).toMap(itr => itr.take(2)).toMap()
+* => new Map { 1 => 2, 3 => 4 }
+*/
+function toMap(mapFormatFn) {
+  if (formatFn != null) {
+    return new Map(mapFormatFn(this))
+  }
+  return new Map(this)
+}
+```
 ***
 
 ### Binary Callback
@@ -469,7 +506,6 @@ Function that takes two parameters
 | _*_ **firstArg** | First argument. |
 | _*_ **secondArg** | second argument. |
 
-
 ```js
 /**
  * @function binaryCallback
@@ -477,6 +513,20 @@ Function that takes two parameters
  * @param {*} secondArg
  * @returns {*} result
  */
+```
+### Map Format Function
+Function to format given context into a Map-friendly shape.
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Itrabble_ **context** | Itrabble context applied to function. |
+
+```js
+/**
+* @type {Function}
+* @param {itrabble} context - itrabble context is applied to the format function.
+* @returns {iterable} result - an iterable that can be used to instantiate
+* a new Map.
 ```
 
 ### Predicate Function
