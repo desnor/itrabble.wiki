@@ -15,6 +15,7 @@
 * [Take](#take)
 * [Take Until](#take-until)
 * [Take While](#take-while)
+* [Zip](#zip)
 
 ## Invocation Methods
 * [To Array](#to-array)
@@ -436,8 +437,44 @@ function *takeWhile(predicateFn) {
     yield item
   }
 }
-
 ```
+
+### Zip
+Zips iterated collection with any other given iterables.
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _...iterable_ **its** | variable number of iterables with which to zip. |
+
+```js
+/**
+*
+* @type {GeneratorFunction}
+* @param {...iterable} its - variable number of iterables with which to zip.
+* @yields {...*} values - the next value of each iterable being zipped.
+*
+* Zip itrabble over array with another array
+* itrabble([1,2,3,4]).zip(['a','b','c','d'])
+* => yields [1, 'a'], [2, 'b'], [3, 'c'], [4, 'd']
+*
+* Zip itrabble over array with a map
+* itrabble([1,2,3,4]).zip(new Map([['a', 'A'], ['b','B'], ['c','C'], ['d','D']]))
+* => yields [1, ['a', 'A']], [2, ['b','B']], [3, ['c','C']], [4, ['d','D']]
+*/
+
+function *zip(...its) {
+  const iterators = [
+    this[Symbol.iterator](),
+    ...its.map(it => it[Symbol.iterator]())
+  ]
+  while (true) {
+    const next = iterators.map(it => it.next())
+    if (next.some(elm => elm.done)) break
+    yield (next.map(elm => elm.value))
+  }
+}
+```
+
 ***
 
 ## To Array
