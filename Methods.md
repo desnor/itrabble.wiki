@@ -5,8 +5,10 @@
 * [First](#first)
 * [ForEach](#foreach)
 * [Last](#last)
+* [Map](#map)
 
 ## Helpers
+* [Binary Callback](#binary-callback)
 * [Predicate Function](#predicate-function)
 
 ****
@@ -65,13 +67,13 @@ Pass each item through callback function. Doesn't use return value of callback.
 
 | Parameter | Description   | 
 |-----------|---------------|
-| _Function_ **callback** | The callback for each item and (optional) index. |
+| _Function_ **[binaryCallback](#binary-callback)** | The callback for each item and (optional) index. |
 
 ```js
 /**
 *
 * @type {GeneratorFunction}
-* @param {Function} callback - The callback for each item and (optional) index.
+* @param {binaryCallback} callback - The callback for each item and (optional) index.
 *
 * Example usage of forEach to log items with index
 * itrabble([1,2,3]).forEach((x, index) => console.log(`${index}: ${x}`))
@@ -108,7 +110,60 @@ function *last() {
   yield item
 }
 ```
+
+### Map
+Map each item through callback function, yielding result.
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Function_ **[binaryCallback](#binary-callback)** | The callback for each item and (optional) index.|
+
+```js
+/**
+*
+* @type {GeneratorFunction}
+* @param {binaryCallback} callback - The callback for each item and index.
+* @yields {*} mappedItem - whatever the applied callback returns.
+*
+* Example to increment each item by 1
+* itrabble([1,2,3]).map(x => x + 1)
+* => yields 2, 3, 4
+* Example to add item with index
+* itrabble([1,2,3]).map((x, index) => x + index)
+* => yields 1, 3, 5
+* Example to return item as string
+* itrabble([1,2,3]).map(x => String(x))
+* => yields '1', '2', '3'
+*/
+
+function *map(callback) {
+  let index = 0
+  for (const item of this) {
+    yield callback(item, index)
+    index += 1
+  }
+}
+```
 ***
+
+### Binary Callback
+Function that takes at least one, optionally two parameters
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _*_ **firstArg** | First argument. |
+| _*_ **[secondArg]** | optional second argument. |
+
+
+```js
+/**
+ * @function binaryCallback
+ * @param {*} firstArg
+ * @param {*} secondArg
+ * @returns {*} result
+ */
+```
+
 ### Predicate Function
 Function to return true or false from given input.
 
