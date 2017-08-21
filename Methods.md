@@ -12,6 +12,7 @@
 * [Skip](#skip)
 * [Skip Until](#skip-until)
 * [Skip While](#skip-while)
+* [Take](#take)
 
 ## Helpers
 * [Binary Callback](#binary-callback)
@@ -341,6 +342,37 @@ function *skipWhile(predicateFn) {
   }
 }
 
+```
+### Take
+Yields given count of items from start, optionally offset by given index.
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Number_ **count** | Number of items to take. |
+| _Number_ **[offset=0]** | Optional offset index from which to start taking. Defaults to zero|
+
+```js
+/**
+*
+* @type {GeneratorFunction}
+* @param {number} count - number of items to take.
+* @param {number} [offset=0] - optional offset index from which to start taking.
+*
+* Take the first item
+* itrabble([1,2,3,4,5]).take(1)
+* => yield 1
+*
+* Take the second and third items
+* itrabble([1,2,3,4,5]).take(2, 1)
+* => yields 2, 3
+*/
+function *take(count, offset=0) {
+  for (const item of this) {
+    if (offset-- > 0) continue
+    if (count-- === 0) break
+    yield item
+  }
+}
 ```
 ***
 
