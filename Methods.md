@@ -1,6 +1,6 @@
 # Itrabble Methods
 
-## Methods
+## Enumerable Methods
 * [Filter](#filter)
 * [First](#first)
 * [ForEach](#foreach)
@@ -15,6 +15,9 @@
 * [Take](#take)
 * [Take Until](#take-until)
 * [Take While](#take-while)
+
+## Invocation Methods
+* [To Array](#to-array)
 
 ## Helpers
 * [Binary Callback](#binary-callback)
@@ -432,6 +435,30 @@ function *takeWhile(predicateFn) {
 }
 
 ```
+***
+
+## To Array
+Converts iterable sequence into an Array, invoking any prior transforms.
+```js
+/**
+*
+* @function toArray
+* @returns {Array} - the iterated context as an array.
+*
+* An `itrabble` is an iterable over the given values
+* itrabble([1,2,3,4,5])
+* => returns an iterable sequence yielding: { 1, 2, 3, 4, 5 }
+*
+* toArray invokes itrabble sequence, converting result into an array
+* itrabble([1,2,3,4,5]).map(x => x * x).take(4).toArray()
+* => returns an array: [1, 4, 9, 16]
+*/
+
+function toArray(){
+  return Array.from(this)
+}
+```
+
 ***
 
 ### Binary Callback
