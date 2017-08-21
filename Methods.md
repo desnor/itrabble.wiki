@@ -13,6 +13,7 @@
 * [Skip Until](#skip-until)
 * [Skip While](#skip-while)
 * [Take](#take)
+* [Take Until](#take-until)
 
 ## Helpers
 * [Binary Callback](#binary-callback)
@@ -373,6 +374,35 @@ function *take(count, offset=0) {
     yield item
   }
 }
+```
+### Take Until
+Yields items until callback first returns true. Inverse of [skip until](#skip-until)
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Function_ **[predicateFn](#predicate-function)** | function called with each item. |
+
+
+```js
+/**
+*
+* @type {GeneratorFunction}
+* @param {predicateFn} predicateFn - function to apply each item to.
+*
+* Take Until an item is greater than 3
+* itrabble([1,2,3,4,5]).takeUntil(item => item > 3)
+* => yields 1, 2, 3
+*/
+
+function *takeUntil(predicateFn) {
+  let taking = true
+  for (const item of this) {
+    taking = taking && !predicateFn(item)
+    if (!taking) break
+    yield item
+  }
+}
+
 ```
 ***
 
