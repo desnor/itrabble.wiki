@@ -9,6 +9,8 @@
 * [Reduce](#reduce)
 * [Reject](#reject)
 * [Seq](#seq)
+* [Skip](#skip)
+* [Skip Until](#skip-until)
 
 ## Helpers
 * [Binary Callback](#binary-callback)
@@ -254,6 +256,64 @@ function *seq(n, offset=0) {
   }
 }
 
+```
+
+### Skip
+Skips given number of items, yielding each thereafter.
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Number_ **count** | Number of items to skip. |
+
+```js
+/**
+*
+* @type {GeneratorFunction}
+* @param {Number} count - number of items to skip from start.
+*
+* Skip the first item
+* itrabble([1,2,3,4,5]).skip(1)
+* => yields 2, 3, 4, 5
+*
+* Skip the first two items
+* itrabble([1,2,3,4,5]).skip(2)
+* => yields 3, 4, 5
+*/
+function *skip(count) {
+  for (const item of this) {
+    if (count-- > 0) continue
+    yield item
+  }
+}
+
+```
+
+
+### Skip Until
+Skips items until predicateFn first returns true, yielding each thereafter. Inverse of [take until](#take-until).
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Function_ **[predicateFn](#predicate-function)** | function called with each item. |
+
+```js
+/**
+* 
+* @type {GeneratorFunction}
+* @param {predicateFn} predicateFn - function to apply each item to.
+*
+* Skip until an item is greater than 3
+* itrabble([1,2,3,4,5,4,3,2,1]).skipUntil(item => item > 3)
+* => yields 4, 5, 4, 3, 2, 1
+*/
+
+function *skipUntil(predicateFn) {
+  let skipping = true
+  for (const item of this) {
+    skipping = skipping && !predicateFn(item)
+    if (!skipping) yield item
+  }
+}
 ```
 
 ***
