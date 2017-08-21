@@ -14,6 +14,7 @@
 * [Skip While](#skip-while)
 * [Take](#take)
 * [Take Until](#take-until)
+* [Take While](#take-while)
 
 ## Helpers
 * [Binary Callback](#binary-callback)
@@ -398,6 +399,33 @@ function *takeUntil(predicateFn) {
   let taking = true
   for (const item of this) {
     taking = taking && !predicateFn(item)
+    if (!taking) break
+    yield item
+  }
+}
+
+```
+### Take While
+Yields items until callback returns false. Inverse of [skip while](#skip-while).
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Function_ **[predicateFn](#predicate-function)** | function called with each item. |
+
+```js
+/**
+*
+* @type {GeneratorFunction}
+* @param {predicateFn} callback - function to apply each item to.
+*
+* Take While an item is less than 4
+* itrabble([1,2,3,4,5,4,3,2,1]).takeWhile(item => item < 4)
+* => yields 1, 2, 3
+*/
+function *takeWhile(predicateFn) {
+  let taking = true
+  for (const item of this) {
+    taking = taking && predicateFn(item)
     if (!taking) break
     yield item
   }
