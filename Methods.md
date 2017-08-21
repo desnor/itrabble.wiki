@@ -8,6 +8,7 @@
 * [Map](#map)
 * [Reduce](#reduce)
 * [Reject](#reject)
+* [Seq](#seq)
 
 ## Helpers
 * [Binary Callback](#binary-callback)
@@ -216,6 +217,43 @@ function *reject(callback) {
     }
   }
 }
+```
+
+### Seq
+Yields items in given sequence, with optional starting offset.
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Number_ **n** | Number of sequence. |
+| _Number_ **[offset=0]** | Optional offset index from which to start sequence. Defaults to zero|
+
+```js
+/**
+* @type {GeneratorFunction}
+* @param {number} n - number of sequence (ie. every nth item).
+* @param {number} [offset=0] - optional offset index from which to start sequence.
+*
+* Sequence every 2nd item
+* itrabble([1,2,3,4,5]).seq(2)
+* => yields 1, 3, 5
+*
+* Sequence every 2nd item, offset by 1
+* itrabble([1,2,3,4,5]).seq(2, 1)
+* => yields 2, 4
+*
+* Sequence every 3rd item
+* itrabble([1,2,3,4,5]).seq(3)
+* => yields 1, 4
+*/
+
+function *seq(n, offset=0) {
+  let index = 0
+  for (const item of this) {
+    if (index % n === offset) yield item
+    index += 1
+  }
+}
+
 ```
 
 ***
