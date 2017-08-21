@@ -6,6 +6,8 @@
 * [ForEach](#foreach)
 * [Last](#last)
 * [Map](#map)
+* [Reduce](#reduce)
+* [Reject](#reject)
 
 ## Helpers
 * [Binary Callback](#binary-callback)
@@ -14,7 +16,7 @@
 ****
 
 ### Filter
-Filters items that return true from the given predicate function.
+Filters items that return true from the given predicate function. Opposite of [reject](#reject)
 
 | Parameter | Description   | 
 |-----------|---------------|
@@ -49,9 +51,9 @@ Get the first item from the provided iterable source
 *
 * @type {GeneratorFunction}
 *
-* Get the first item
+* Example to get the first item
 * itrabble([1,2,3]).first()
-* // => yields 1
+* => yields 1
 */
 function *first() {
   for (const elm of this) {
@@ -75,7 +77,7 @@ Pass each item through callback function. Doesn't use return value of callback.
 * @type {GeneratorFunction}
 * @param {binaryCallback} callback - The callback for each item and (optional) index.
 *
-* Example usage of forEach to log items with index
+* Log items with index
 * itrabble([1,2,3]).forEach((x, index) => console.log(`${index}: ${x}`))
 * logs:
 * => 0: 1
@@ -98,12 +100,12 @@ Get the last item. -- *WARNING: This will iterate through collection until it re
 
 ```js
 /**
- * @type {GeneratorFunction}
- *
- * @example - get the last item
- * itrabble([1,2,3]).last()
- * // => yields 3
- */
+* @type {GeneratorFunction}
+*
+* Get the last item
+* itrabble([1,2,3]).last()
+* => yields 3
+*/
 function *last() {
   let item
   for (item of this) {}
@@ -125,13 +127,15 @@ Map each item through callback function, yielding result.
 * @param {binaryCallback} callback - The callback for each item and index.
 * @yields {*} mappedItem - whatever the applied callback returns.
 *
-* Example to increment each item by 1
+* Increment each item by 1
 * itrabble([1,2,3]).map(x => x + 1)
 * => yields 2, 3, 4
-* Example to add item with index
+*
+* Add item with index
 * itrabble([1,2,3]).map((x, index) => x + index)
 * => yields 1, 3, 5
-* Example to return item as string
+*
+* Transform item into string
 * itrabble([1,2,3]).map(x => String(x))
 * => yields '1', '2', '3'
 */
@@ -144,6 +148,76 @@ function *map(callback) {
   }
 }
 ```
+### Reduce
+Reduce iterable collection into single result.
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Function_ **[binaryCallback](#binary-callback)** | Callback for memo and item.|
+| _*_ **memo** | Initial value of memo.|
+
+```js
+/**
+*
+* @type {GeneratorFunction}
+* @param {binaryCallback} callback - Callback for memo and item.
+* @param {*} memo - initial value of memo
+* @yields {*} memo - the accumulated result of passing memo and each item
+* to callback.
+*
+* Sum items
+* itrabble([1,2,3]).reduce((sum, item) => sum + item, 0)
+* => yields 6
+*
+* Join items into one string
+* itrabble(['a','b','c']).reduce((string, item) => string.concat(item), '')
+* => yields 'abc'
+*
+* Filter and map items
+* itrabble([1,2,3]).reduce((memo, item) => item > 1 ? memo.concat([ item ** 3 ]) : memo, [])
+* => yields [ 8, 27 ]
+*/
+
+function *reduce(callback, memo) {
+  for (const item of this) {
+    memo = callback(memo, item)
+  }
+  yield memo
+}
+```
+
+### Reject
+Filters items that return false from the given predicate function. Opposite of [filter](#filter)
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Function_ **[predicateFn](#predicate-function)** | function called for each item & (optional) index. |
+
+```js
+/**
+*
+* @type {GeneratorFunction}
+* @param {predicateFn} predicateFn - function called for each item & (optional) index.
+*
+* Reject items less than 2
+* itrabble([1,2,3]).reject(item => item < 2)
+* yields => 2, 3
+*
+* Reject items that equal 1 or have index of 2
+* itrabble([1,2,3]).reject((item, index) => item === 1 || index === 2)
+* yields => 2
+*/
+
+function *reject(callback) {
+  let index = 0
+  for (const item of this) {
+    if (!callback(item, index++)) {
+      yield item
+    }
+  }
+}
+```
+
 ***
 
 ### Binary Callback
