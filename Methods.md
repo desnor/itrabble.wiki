@@ -7,12 +7,8 @@
 ### First
 Get the first item from the provided iterable source
 ```js
-/*
-@type GeneratorFunction
+// itrabble([1,2,3]).first() => yields 1
 
-Example:
-itrabble([1,2,3]).first() => 1
-*/
 function *first() {
   for (const elm of this) {
     yield elm
