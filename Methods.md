@@ -533,7 +533,7 @@ function toArray(){
 }
 ```
 ## To Map
-Converts iterable sequence into a Map, invoking any prior transforms. Optional formatFn can be given to return a specific format for the Map.
+Converts iterable sequence into a Map, invoking any prior transforms. Optional mapFormatFn can be given to return a specific format for the Map.
 
 | Parameter | Description   | 
 |-----------|---------------|
@@ -544,6 +544,7 @@ Converts iterable sequence into a Map, invoking any prior transforms. Optional f
 * @type {Function}
 * @param {mapFormatFn} mapFormatFn - optional function to format shape of
 * @returns {Map} - the iterated context invoked and formatted into a Map.
+* @throws {TypeError} - if the format is not suitable for conversion into a Map.
 *
 * An `itrabble` is an iterable over the given values
 * itrabble([[1,2],[3,4],5])
