@@ -1,12 +1,15 @@
 # Itrabble Methods
 
-## (**Work In Progress**)
-
+## Methods
 * [Filter](#filter)
 * [First](#first)
 * [ForEach](#foreach)
 * [Last](#last)
+
+## Helpers
 * [Predicate Function](#predicate-function)
+
+****
 
 ### Filter
 Filters items that return true from the given predicate function.
@@ -105,7 +108,7 @@ function *last() {
   yield item
 }
 ```
-
+***
 ### Predicate Function
 Function to return true or false from given input.
 
