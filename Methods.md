@@ -16,6 +16,7 @@
 * [Take Until](#take-until)
 * [Take While](#take-while)
 * [Zip](#zip)
+* [ZipAll](#zip-all)
 * [Zip With](#zip-with)
 
 ## Invocation Methods
@@ -471,6 +472,41 @@ function *zip(...its) {
   while (true) {
     const next = iterators.map(it => it.next())
     if (next.some(elm => elm.done)) break
+    yield (next.map(elm => elm.value))
+  }
+}
+```
+
+### Zip All
+Zips iterated collection with any given iterables, continuing until the largest iterable is complete, giving undefined values from any iterables that complete before then.
+| Parameter | Description   | 
+|-----------|---------------|
+| _...iterable_ **its** | variable number of iterables with which to zip. |
+
+```js
+/**
+*
+* @type {GeneratorFunction}
+* @param {...iterable} its - variable number of iterables with which to zip.
+* @yields {...*} values - the next value of each iterable being zipped.
+*
+* Zip itrabble over array with another array
+* itrabble([1,2,3]).zipAll(['a','b','c','d'])
+* => yields [1, 'a'], [2, 'b'], [3, 'c'], [undefined, 'd']
+*
+* Zip itrabble over array with a map
+* itrabble([1,2,3]).zipAll(new Map([['a', 'A'], ['b','B']]))
+* => yields [1, ['a', 'A']], [2, ['b','B']], [3, undefined]]
+*/
+
+function *zipAll(...its) {
+  const iterators = [
+    this[Symbol.iterator](),
+    ...its.map(it => it[Symbol.iterator]())
+  ]
+  while (true) {
+    const next = iterators.map(it => it.next())
+    if (next.every(elm => elm.done)) break
     yield (next.map(elm => elm.value))
   }
 }
