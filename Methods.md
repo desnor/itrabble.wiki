@@ -1,6 +1,7 @@
 # Itrabble Methods
 
 ## Enumerable Methods
+* [Each Chunk](#each-chunk)
 * [Filter](#filter)
 * [First](#first)
 * [ForEach](#foreach)
@@ -30,6 +31,49 @@
 * [Predicate Function](#predicate-function)
 
 ****
+
+### Each Chunk
+Passes each _n_ length chunk of items through callback function. If collection doesn't divide evenly into _n_ items, the final chunk will contain remaining items. Doesn't use return value of callback.
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Number_ **[n]** | The number of items per chunk. Must be at least 1. |
+| _Function_ **[variadicCallback](#variadic-callback)** | The callback which receives all _n_ items in chunk |
+
+```js
+/**
+ * Passes each {n} length chunk of items through callback function. If collection
+ * doesn't divide evenly into {n} items, the final chunk will contain remaining items.
+ * Doesn't use return value of callback.
+ *
+ * @generator eachChunk
+ * @param {Number} n - The number of items per chunk.
+ * @param {variadicCallback} callback - The callback which receives all {n} items in chunk.
+ * @yields {*} item - the next item from the collection.
+ * @throws {RangeError} If _n_ value is less than 1.
+ *
+ * @example <caption>Example usage of eachChunk to log items</caption>
+ * itrabble([1,2,3,4,5]).eachChunk(3, (...nums) => console.log(...nums))
+ * // logs:
+ * // => 1, 2, 3
+ * // => 4, 5
+ * // and yields 1, 2, 3, 4, 5
+ */
+function *eachChunk(n, callback) {
+  if (n < 1) throw new RangeError(`Chunk size must be at least 1: ${n} given`)
+
+  let chunk = []
+  for (const item of this) {
+    chunk.push(item)
+    if (chunk.length === n) {
+      callback(...chunk)
+      chunk = []
+    }
+    yield item
+  }
+  if (chunk.length > 0) callback(...chunk)
+}
+```
 
 ### Filter
 Filters items that return true from the given predicate function. Opposite of [reject](#reject)
