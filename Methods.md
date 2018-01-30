@@ -37,7 +37,7 @@ Passes each _n_ length chunk of items through callback function. If collection d
 
 | Parameter | Description   | 
 |-----------|---------------|
-| _Number_ **[n]** | The number of items per chunk. Must be at least 1. |
+| _Number_ **n** | The number of items per chunk. Must be at least 1. |
 | _Function_ **[variadicCallback](#variadic-callback)** | The callback which receives all _n_ items in chunk |
 
 ```js
