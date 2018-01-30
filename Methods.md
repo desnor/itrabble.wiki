@@ -27,9 +27,9 @@
 
 ## Helpers
 * [Binary Callback](#binary-callback)
+* [Variadic Callback](#variadic-callback)
 * [Map Format Function](#map-format-function)
 * [Predicate Function](#predicate-function)
-* [Variadic Function](#variadic-function)
 
 ****
 
