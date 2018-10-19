@@ -9,6 +9,7 @@
 * [Map](#map)
 * [Reduce](#reduce)
 * [Reject](#reject)
+* [Scan](#scan)
 * [Seq](#seq)
 * [Skip](#skip)
 * [Skip Until](#skip-until)
@@ -276,6 +277,43 @@ function *reject(callback) {
       yield item
     }
   }
+}
+```
+### Reduce
+Reduce iterable collection into single result.
+
+| Parameter | Description   | 
+|-----------|---------------|
+| _Function_ **[binaryCallback](#binary-callback)** | Callback for memo and item.|
+| _*_ **memo** | Initial value of memo.|
+
+```js
+/**
+*
+* @type {GeneratorFunction}
+* @param {binaryCallback} callback - Callback for memo and item.
+* @param {*} memo - initial value of memo
+* @yields {*} memo - the accumulated result of passing memo and each item
+* to callback.
+*
+* Sum items
+* itrabble([1,2,3]).reduce((sum, item) => sum + item, 0)
+* => yields 6
+*
+* Join items into one string
+* itrabble(['a','b','c']).reduce((string, item) => string.concat(item), '')
+* => yields 'abc'
+*
+* Filter and map items
+* itrabble([1,2,3]).reduce((memo, item) => item > 1 ? memo.concat([ item ** 3 ]) : memo, [])
+* => yields [ 8, 27 ]
+*/
+
+function *scan(callback, memo) {
+  for (const item of this) {
+    memo = callback(memo, item)
+  }
+  yield memo
 }
 ```
 
