@@ -39,7 +39,7 @@ array.itrabble.skipUntil(x => x === 'd')
 //  => iterable sequence { d e f }
 
 /* Map */
-map.itrabble.takeUntil(x => x.includes('e'))
+map.itrabble.takeUntil(xs => xs.includes('e'))
 //  => iterable sequence { [ 'a', 'A' ] [ 'b', 'B' ] [ 'c', 'C' ] [ 'd', 'D' ] }
 
 /* String */
