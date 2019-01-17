@@ -79,6 +79,14 @@ for (let value of skipped){
  * => e
  * => f
 */
+
+// selected iteration through destructuring
+const [ d, e, f ] = skipped
+/*
+  console.log(d) => d
+  console.log(e) => e
+  console.log(f) => f
+*/
 ```
 
 or alternatively specify the format with the following methods:
